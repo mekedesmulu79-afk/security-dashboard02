@@ -1,0 +1,136 @@
+
+<div class="container"></div>
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Security Monitoring Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Security Monitoring Dashboard</h1>
+
+<div class="stats">
+
+<div class="card">
+<h3>Failed Logins</h3>
+<p>{{ failed }}</p>
+</div>
+
+<div class="card">
+<h3>Successful Logins</h3>
+<p>{{ success }}</p>
+</div>
+
+<div class="card">
+<h3>Alerts</h3>
+<p>{{ alerts|length }}</p>
+</div>
+
+</div>
+
+<h2>Attack Statistics</h2>
+
+<canvas id="attackChart"></canvas>
+
+<script>
+
+const ctx = document.getElementById('attackChart');
+
+new Chart(ctx, {
+
+type:'bar',
+
+data:{
+labels:['Failed','Success'],
+
+datasets:[{
+label:'Security Events',
+data:[{{failed}},{{success}}],
+backgroundColor:['red','blue']
+}]
+
+}
+
+});
+
+</script>
+
+<h2>Alerts</h2>
+
+<ul class="alerts">
+
+{% for alert in alerts %}
+
+<li>{{alert}}</li>
+
+{% endfor %}
+
+</ul>
+
+<h2>Top Attacker IPs</h2>
+
+<table>
+
+<tr>
+<th>IP</th>
+<th>Attempts</th>
+</tr>
+
+{% for ip,count in top_ips %}
+
+<tr>
+<td>{{ip}}</td>
+<td>{{count}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Suspicious IP Map</h2>
+
+<div id="map"></div>
+
+<script>
+
+var map = L.map('map').setView([20,0],2);
+
+L.tileLayer(
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+).addTo(map);
+
+var locations = {{ locations | tojson }};
+
+locations.forEach(function(loc){
+
+L.marker([loc.lat,loc.lon])
+.addTo(map)
+.bindPopup("IP: "+loc.ip+"<br>"+loc.country)
+
+});
+
+</script>
+
+<h2>Upload Log File</h2>
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+
+<input type="file" name="logfile">
+
+<button type="submit">Upload Log</button>
+
+</form>
+
+</body>
+</html>
+</div>

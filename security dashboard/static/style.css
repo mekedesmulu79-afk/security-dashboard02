@@ -1,0 +1,165 @@
+/* ===== Cybersecurity SOC Dashboard Theme ===== */
+
+body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top,#0f172a,#020617);
+    color:#e2e8f0;
+}
+
+/* ===== Title ===== */
+
+h1{
+    text-align:center;
+    padding:25px;
+    font-size:32px;
+    color:#38bdf8;
+    text-shadow:0 0 10px #38bdf8;
+}
+
+h2{
+    margin-top:40px;
+    color:#60a5fa;
+}
+
+/* ===== Layout ===== */
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+/* ===== Statistic Cards ===== */
+
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:rgba(15,23,42,0.7);
+    border:1px solid rgba(148,163,184,0.1);
+    backdrop-filter:blur(8px);
+    border-radius:12px;
+    padding:25px;
+    width:220px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,0.6);
+    transition:all .3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+.card h3{
+    color:#94a3b8;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:34px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+/* ===== Chart ===== */
+
+canvas{
+    background:#020617;
+    border-radius:10px;
+    padding:15px;
+    border:1px solid #1e293b;
+}
+
+/* ===== Alerts ===== */
+
+.alerts{
+    list-style:none;
+    padding:0;
+}
+
+.alerts li{
+    background:#3f0d0d;
+    border-left:6px solid #ef4444;
+    padding:14px;
+    margin:10px 0;
+    border-radius:6px;
+    box-shadow:0 0 12px rgba(239,68,68,0.5);
+    animation: pulse 2s infinite;
+}
+
+/* alert animation */
+
+@keyframes pulse{
+    0%{box-shadow:0 0 5px rgba(239,68,68,0.3);}
+    50%{box-shadow:0 0 20px rgba(239,68,68,0.9);}
+    100%{box-shadow:0 0 5px rgba(239,68,68,0.3);}
+}
+
+/* ===== Table ===== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#020617;
+    border:1px solid #1e293b;
+}
+
+table th{
+    background:#0f172a;
+    color:#38bdf8;
+}
+
+table th, table td{
+    border:1px solid #1e293b;
+    padding:10px;
+    text-align:center;
+}
+
+table tr:hover{
+    background:#111827;
+}
+
+/* ===== Map ===== */
+
+#map{
+    height:420px;
+    margin-top:20px;
+    border-radius:12px;
+    border:1px solid #1e293b;
+    box-shadow:0 0 15px rgba(0,0,0,0.7);
+}
+
+/* ===== Upload Section ===== */
+
+form{
+    margin-top:20px;
+}
+
+input[type="file"]{
+    padding:8px;
+    border-radius:6px;
+    border:none;
+    background:#1e293b;
+    color:white;
+}
+
+button{
+    padding:10px 20px;
+    background:#22c55e;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    margin-left:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#16a34a;
+    box-shadow:0 0 10px #22c55e;
+}
